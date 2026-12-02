@@ -1,0 +1,17 @@
+# Arquivos temporários / captura
+*.download
+file.jpg
+file(*).jpg
+T_xj3a3ApC9.webp
+*.css.download
+
+# Sistema
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Ambiente / cache
+.env
+.env.*
+node_modules/
+.netlify/

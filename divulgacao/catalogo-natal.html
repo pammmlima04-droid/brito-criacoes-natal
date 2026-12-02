@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Catálogo Natal 2026 — Brito Criações</title>
+  <style>
+    @page { size: A4; margin: 0; }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #17141a;
+      background: #fff;
+    }
+    .folha {
+      width: 210mm;
+      min-height: 297mm;
+      page-break-after: always;
+      position: relative;
+      overflow: hidden;
+    }
+    .folha:last-child { page-break-after: auto; }
+
+    /* CAPA */
+    .capa {
+      background:
+        radial-gradient(circle at 12% 18%, rgba(255, 225, 77, 0.35), transparent 28%),
+        radial-gradient(circle at 88% 12%, rgba(0, 180, 220, 0.28), transparent 30%),
+        linear-gradient(165deg, #fff6f8 0%, #ffe9f1 42%, #1a0d14 42.1%, #0f2a1c 100%);
+      padding: 12mm 14mm 14mm;
+      display: flex;
+      flex-direction: column;
+    }
+    .capa-topo {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8mm;
+    }
+    .marca {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .marca img {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 42%;
+      background: #fff;
+      border: 2px solid #fff;
+      box-shadow: 0 8px 20px rgba(0,0,0,.12);
+    }
+    .marca strong {
+      display: block;
+      font-size: 18px;
+      letter-spacing: 0.06em;
+      line-height: 1;
+    }
+    .marca span {
+      color: #e10673;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+    }
+    .selo {
+      background: #ffe14d;
+      color: #1a1208;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 8px 12px;
+      border-radius: 999px;
+    }
+    .capa h1 {
+      margin: 0 0 4mm;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 34px;
+      line-height: 1.05;
+      max-width: 150mm;
+      font-weight: 560;
+    }
+    .capa h1 em {
+      color: #e10673;
+      font-style: italic;
+    }
+    .capa .lead {
+      margin: 0 0 7mm;
+      font-size: 13px;
+      line-height: 1.45;
+      max-width: 145mm;
+      color: #3a3036;
+    }
+    .hero-art {
+      width: 100%;
+      height: 148mm;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 18px;
+      border: 3px solid #fff;
+      box-shadow: 0 18px 40px rgba(40, 8, 24, 0.28);
+      background: #fff;
+    }
+    .capa-cta {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,225,77,0.35);
+      border-radius: 16px;
+      padding: 12px 14px;
+      color: #fff;
+    }
+    .capa-cta strong {
+      display: block;
+      font-size: 16px;
+      margin-bottom: 3px;
+    }
+    .capa-cta small {
+      font-size: 11px;
+      opacity: 0.88;
+    }
+    .wa {
+      background: #128c4a;
+      color: #fff;
+      border-radius: 12px;
+      padding: 12px 14px;
+      text-align: center;
+      min-width: 52mm;
+    }
+    .wa b {
+      display: block;
+      font-size: 15px;
+    }
+    .wa span {
+      font-size: 10px;
+      opacity: 0.9;
+    }
+
+    /* INTERIOR */
+    .interior {
+      padding: 12mm 14mm 14mm;
+      background:
+        linear-gradient(180deg, #fff6f8 0%, #ffffff 28%, #ffffff 100%);
+    }
+    .interior-topo {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 6mm;
+      border-bottom: 2px solid #e10673;
+      padding-bottom: 4mm;
+    }
+    .interior-topo h2 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 26px;
+      line-height: 1.1;
+      font-weight: 560;
+    }
+    .interior-topo p {
+      margin: 0;
+      font-size: 11px;
+      color: #666;
+      text-align: right;
+      max-width: 70mm;
+      line-height: 1.35;
+    }
+    .duo {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 5mm;
+      margin-bottom: 5mm;
+    }
+    .feed-art {
+      width: 100%;
+      height: 78mm;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 2px solid #f3d6e4;
+    }
+    .destaques {
+      display: grid;
+      gap: 3mm;
+    }
+    .chip {
+      background: #fff;
+      border: 1px solid #eadce3;
+      border-left: 5px solid #e10673;
+      border-radius: 12px;
+      padding: 9px 11px;
+    }
+    .chip:nth-child(2) { border-left-color: #00b4dc; }
+    .chip:nth-child(3) { border-left-color: #ffe14d; }
+    .chip:nth-child(4) { border-left-color: #17141a; }
+    .chip b {
+      display: block;
+      color: #e10673;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+    .chip:nth-child(2) b { color: #007ea0; }
+    .chip:nth-child(3) b { color: #8a6d00; }
+    .chip:nth-child(4) b { color: #17141a; }
+    .chip strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 2px;
+    }
+    .chip span {
+      font-size: 11px;
+      color: #555;
+      line-height: 1.3;
+    }
+    .grade {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3.5mm;
+      margin-bottom: 5mm;
+    }
+    .item {
+      background: #fff;
+      border: 1px solid #eadce3;
+      border-radius: 12px;
+      padding: 10px 12px;
+      min-height: 28mm;
+    }
+    .item b {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #e10673;
+      margin-bottom: 3px;
+    }
+    .item strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 3px;
+    }
+    .item span {
+      font-size: 11px;
+      color: #555;
+      line-height: 1.3;
+    }
+    .passos {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 3mm;
+      margin-bottom: 5mm;
+    }
+    .passo {
+      background: #17141a;
+      color: #fff;
+      border-radius: 12px;
+      padding: 10px;
+      min-height: 28mm;
+    }
+    .passo i {
+      display: block;
+      color: #ffe14d;
+      font-style: normal;
+      font-size: 11px;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+    .passo strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 3px;
+    }
+    .passo span {
+      font-size: 10px;
+      color: rgba(255,255,255,.82);
+      line-height: 1.3;
+    }
+    .fecho {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: linear-gradient(90deg, #0f2a1c, #3a0a22);
+      color: #fff;
+      border-radius: 16px;
+      padding: 12px 14px;
+    }
+    .fecho strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 3px;
+    }
+    .fecho small {
+      font-size: 11px;
+      opacity: 0.88;
+    }
+    .fecho .wa {
+      background: #128c4a;
+    }
+  </style>
+</head>
+<body>
+  <!-- CAPA COM ARTE DE DIVULGAÇÃO -->
+  <section class="folha capa">
+    <div class="capa-topo">
+      <div class="marca">
+        <img src="../img/logo.png" alt="Brito Criações">
+        <div>
+          <strong>BRITO</strong>
+          <span>CRIAÇÕES</span>
+        </div>
+      </div>
+      <div class="selo">Natal 2026</div>
+    </div>
+
+    <h1>O presente leva <em>o nome</em> de quem você ama.</h1>
+    <p class="lead">Catálogo de Natal com canecas, camisetas, garrafas e bolas personalizadas. Escolha o nome, a frase ou a foto. A Brito Criações cuida do restante pelo WhatsApp.</p>
+
+    <img class="hero-art" src="instagram-stories-whatsapp-status.jpg" alt="Arte de divulgação Natal Brito Criações">
+
+    <div class="capa-cta">
+      <div>
+        <strong>Peça com a Brito Criações</strong>
+        <small>Instagram @brito_criacoes · Personalizados sob encomenda</small>
+      </div>
+      <div class="wa">
+        <b>(11) 95764-1012</b>
+        <span>WhatsApp para pedir</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PÁGINA DO CATÁLOGO -->
+  <section class="folha interior">
+    <div class="interior-topo">
+      <h2>Catálogo de Natal</h2>
+      <p>Valor e prazo combinados no WhatsApp. Sem carrinho e sem cadastro.</p>
+    </div>
+
+    <div class="duo">
+      <img class="feed-art" src="instagram-feed-natal.jpg" alt="Arte feed Natal Brito Criações">
+      <div class="destaques">
+        <div class="chip">
+          <b>Canecas</b>
+          <strong>Com nome, casal ou foto</strong>
+          <span>Presente do dia a dia para amigo secreto e família.</span>
+        </div>
+        <div class="chip">
+          <b>Camisetas</b>
+          <strong>Família, nome ou equipe</strong>
+          <span>Envie os nomes e os tamanhos no pedido.</span>
+        </div>
+        <div class="chip">
+          <b>Garrafas</b>
+          <strong>Com nome ou tema Natal</strong>
+          <span>Útil no trabalho, na academia e na escola.</span>
+        </div>
+        <div class="chip">
+          <b>Bolas de Natal</b>
+          <strong>Nome, família ou kit</strong>
+          <span>O enfeite que volta para a árvore todo ano.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grade">
+      <div class="item">
+        <b>Mais pedida</b>
+        <strong>Caneca com nome</strong>
+        <span>Nome ou apelido na peça do café de todo dia.</span>
+      </div>
+      <div class="item">
+        <b>Para o amor</b>
+        <strong>Caneca do casal</strong>
+        <span>Dois nomes, data ou a frase de vocês.</span>
+      </div>
+      <div class="item">
+        <b>Para a família</b>
+        <strong>Camiseta da família</strong>
+        <span>Uma arte só de vocês, cada tamanho no pedido.</span>
+      </div>
+      <div class="item">
+        <b>Para a árvore</b>
+        <strong>Bola com nome + kit</strong>
+        <span>Uma bola por pessoa, nas cores da Brito.</span>
+      </div>
+      <div class="item">
+        <b>Presente duplo</b>
+        <strong>Kit caneca e bola</strong>
+        <span>Dois presentes, o mesmo nome.</span>
+      </div>
+      <div class="item">
+        <b>Para a equipe</b>
+        <strong>Camiseta da equipe</strong>
+        <span>Fim de ano da empresa ou amigo secreto em grupo.</span>
+      </div>
+    </div>
+
+    <div class="passos">
+      <div class="passo"><i>1</i><strong>Escolha</strong><span>A peça neste catálogo</span></div>
+      <div class="passo"><i>2</i><strong>Chame</strong><span>No WhatsApp da Brito</span></div>
+      <div class="passo"><i>3</i><strong>Envie</strong><span>Nome, frase ou foto</span></div>
+      <div class="passo"><i>4</i><strong>Combine</strong><span>Valor, prazo e entrega</span></div>
+    </div>
+
+    <div class="fecho">
+      <div>
+        <strong>Pronto para pedir seu personalizado de Natal?</strong>
+        <small>@brito_criacoes · Presente especial · Personalizados</small>
+      </div>
+      <div class="wa">
+        <b>(11) 95764-1012</b>
+        <span>Salve o contato e chame</span>
+      </div>
+    </div>
+  </section>
+</body>
+</html>
